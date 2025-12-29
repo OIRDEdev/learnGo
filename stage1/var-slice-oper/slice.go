@@ -44,6 +44,8 @@ func SlicessCriar(){
 	appendportipo(&testeslice)
 	fmt.Println("8- ", testeslice)
 
+	fmt.Println(bynarysearch(&[]int{1,2,3,4,5,6,7,8,9,10}, 9)) // retorn index
+	fmt.Println(wordfilterconuter(&[]string{"edrio", "kevin", "marcela", "marcos", "seilá"}, "kevin")) //retorn index
 }
 
 func Pic(dx, dy int) [][]uint8 {
@@ -69,4 +71,35 @@ func appendportipo(s *[][]int) {
 	(*s)[0] =  []int{6, 5, 6} //desreferenciado o s e aplicando a nova slice
 	(*s)[1] =  []int{8,6,3,6}
 
+}
+
+
+func bynarysearch(s *[]int, target int) int{
+	var low int
+	var high int = len(*s) - 1
+
+	for low <= high{
+		meio := (low + high) / 2
+		chute := (*s)[meio]
+		if chute == target{
+			return meio
+		}	
+		if chute > target{
+			high = meio - 1 
+		}else {
+			low = meio + 1 
+		}
+				
+	}
+	return -1
+}
+
+func wordfilterconuter(s *[]string,list string)  int{
+	for i := 0; i < len(*s); i++{
+		if((*s)[i] == list){
+			return i
+		}
+	}
+
+	return 0
 }
